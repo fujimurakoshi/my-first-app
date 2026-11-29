@@ -1,11 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10172b">
+    <title>Little Leap - 横スクロールアクション</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    ようこそ私のページへ！
+    <main class="game-shell">
+        <header class="topbar">
+            <a class="wordmark" href="#" aria-label="Little Leap ホーム">LITTLE<span>LEAP</span></a>
+            <p class="topbar-note">ちいさな冒険、はじめよう。</p>
+        </header>
+
+        <section class="game-card" aria-label="横スクロールアクションゲーム">
+            <div class="game-heading">
+                <div>
+                    <p class="eyebrow">WORLD 01 <span>・</span> SUNNY MEADOW</p>
+                    <h1>光のかけらを集めよう</h1>
+                </div>
+                <div class="score-box" aria-live="polite">
+                    <span class="score-icon" aria-hidden="true">✦</span>
+                    <span id="gem-count">0</span><span class="score-divider">/</span><span id="gem-total">6</span>
+                    <span class="score-label">CRYSTALS</span>
+                </div>
+            </div>
+
+            <div class="canvas-wrap">
+                <canvas id="game" width="960" height="540" aria-label="ゲーム画面。左右キーで移動、スペースキーでジャンプします。">
+                    お使いのブラウザーはCanvasに対応していません。
+                </canvas>
+                <div class="game-message" id="game-message" hidden>
+                    <span class="message-sparkle" aria-hidden="true">✦</span>
+                    <h2 id="message-title">ゴール！</h2>
+                    <p id="message-text">冒険クリア！</p>
+                    <button class="play-again" id="play-again">もう一度プレイ <span aria-hidden="true">↗</span></button>
+                </div>
+                <div class="canvas-tip" aria-hidden="true">SPACE <span>JUMP</span></div>
+            </div>
+
+            <footer class="game-footer">
+                <p class="controls-hint"><span class="key">←</span><span class="key">→</span> または <span class="key">A</span><span class="key">D</span> で移動 <span class="hint-separator">/</span> <span class="key">SPACE</span> でジャンプ</p>
+                <div class="touch-controls" aria-label="タッチ操作">
+                    <button class="touch-button" data-control="left" aria-label="左へ移動">←</button>
+                    <button class="touch-button jump-button" data-control="jump" aria-label="ジャンプ">↑</button>
+                    <button class="touch-button" data-control="right" aria-label="右へ移動">→</button>
+                </div>
+                <button class="restart-button" id="restart-button" type="button"><span aria-hidden="true">↻</span> リスタート</button>
+            </footer>
+        </section>
+        <p class="page-note">あせらず、ひとつずつ。ゴールの旗を目指そう。</p>
+    </main>
+    <script src="game.js"></script>
 </body>
 </html>
